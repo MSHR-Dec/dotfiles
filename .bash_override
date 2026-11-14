@@ -11,8 +11,8 @@ y() {
 }
 
 _brew_bundle_all() {
-  brew bundle "$1" --global &&
-  brew bundle "$1" --file="$HOME/.Brewfile.local"
+  brew bundle -v "$1" --global &&
+  brew bundle -v "$1" --file="$HOME/.Brewfile.local"
 }
 
 if [ "$(uname)" == "Darwin" ]; then
