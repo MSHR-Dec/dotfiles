@@ -63,6 +63,7 @@ ln -fnsv "${DIR}"/yazi/theme.toml ~/.config/yazi/theme.toml
 mkdir -p ~/.config/zed
 ln -fnsv "${DIR}"/zed/settings.json ~/.config/zed/settings.json
 ln -fnsv "${DIR}"/zed/keymap.json ~/.config/zed/keymap.json
+ln -fnsv "${DIR}"/zed/tasks.json ~/.config/zed/tasks.json
 
 mkdir -p ~/.config/zed/themes
 ln -fnsv "${DIR}"/zed/themes/new-darcula-jetbrains-syntax.json ~/.config/zed/themes/new-darcula-jetbrains-syntax.json

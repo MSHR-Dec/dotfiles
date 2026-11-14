@@ -7,23 +7,15 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "disable_ai": false,
   "project_panel": {
-    "dock": "left"
+    "dock": "right"
   },
   "outline_panel": {
-    "dock": "left"
+    "dock": "right"
   },
   "collaboration_panel": {
     "dock": "right"
-  },
-  "edit_predictions": {
-    "provider": "open_ai_compatible_api",
-    "open_ai_compatible_api": {
-      "api_url": "http://ubuntu:8080/v1/completions",
-      "model": "Qwen/Qwen2.5-Coder-7B-Instruct-GGUF:Q4_K_M",
-      "prompt_format": "qwen",
-      "max_output_tokens": 32
-    }
   },
   "icon_theme": "Catppuccin Frappé",
   "ui_font_family": ".ZedMono",
@@ -39,7 +31,6 @@
   },
   "active_pane_modifiers": {
     "border_size": 3.0,
-    "inactive_opacity": 0.7,
   },
   "terminal": {
     "dock": "bottom",
@@ -49,11 +40,12 @@
         "args": ["--login"],
       },
     },
+    "option_as_meta": true,
+    "copy_on_select": true,
+    "font_family": "HackGen35",
   },
   "agent": {
-    "sidebar_side": "right",
-    "dock": "right",
-    "default_profile": "ask",
+        "default_profile": "ask",
     "default_model": {
       "provider": "nuc-llama",
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct-GGUF:Q4_K_M",
@@ -73,20 +65,65 @@
   "git_panel": {
     "tree_view": true,
     "collapse_untracked_diff": true,
-    "dock": "left",
+    "dock": "right",
   },
+  // 別マシンでも同じ拡張を自動インストール
+  "auto_install_extensions": {
+    "catppuccin-icons": true,
+    "terraform": true,
+    "ruby": true,
+    "dockerfile": true,
+    "toml": true,
+  },
+  "git": {
+    "inline_blame": {
+      "enabled": true,
+      "delay_ms": 600,
+      "show_commit_summary": true,
+    },
+  },
+  // 行末にエラー表示 (Error Lens 風)
+  "diagnostics": {
+    "inline": {
+      "enabled": true,
+      "min_column": 80,
+      "max_severity": null,
+    },
+  },
+  "indent_guides": {
+    "enabled": true,
+    "coloring": "indent_aware",
+  },
+  "wrap_guides": [100],
+  "show_whitespaces": "boundary",
+  "buffer_line_height": "comfortable",
+  "toolbar": {
+    "quick_actions": false,
+  },
+  // 大文字を含むときだけ case-sensitive
+  "use_smartcase_search": true,
+  "restore_on_startup": "last_session",
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false,
+  },
+  "file_scan_exclusions": [
+    "**/.git",
+    "**/node_modules",
+    "**/.terraform",
+    "**/tmp",
+    "**/log",
+    "**/.DS_Store",
+  ],
   "ui_font_size": 15,
   "buffer_font_size": 13,
   "tab_size": 2,
   "theme": {
     "mode": "system",
     "light": "One Light",
-    // zed/themes/new-darcula-jetbrains-syntax.json
-    // UI 配色は New Darcula、シンタックスハイライトは JetBrains Dark
-    "dark": "New Darcula JetBrains Syntax",
+      "dark": "One Dark",
   },
   "experimental.theme_overrides": {
-    "terminal.background": "#2b2b2d",
     "terminal.foreground": "#ffffff",
   },
   "autosave": {
@@ -122,6 +159,12 @@
       "completions": {
         "words": "enabled",
       },
+      "soft_wrap": "editor_width",
+      "remove_trailing_whitespace_on_save": false,
+    },
+    "Ruby": {
+      "language_servers": ["ruby-lsp", "!rubocop", "!solargraph", "..."],
+      "format_on_save": "on",
     },
   },
   "file_types": {
@@ -136,20 +179,18 @@
           "prefillRequiredFields": true
         }
       }
-    }
+    },
+    "ruby-lsp": {
+      "binary": {
+        "path": "/bin/sh",
+        "arguments": [
+          "-c",
+          "if [ -e ./docker-ruby-lsp ]; then exec ./docker-ruby-lsp; else exec ruby-lsp; fi",
+        ],
+      },
+      "initialization_options": {
+        "formatter": "auto",
+      },
+    },
   },
-  "language_models": {
-    "openai_compatible": {
-      "nuc-llama": {
-        "api_url": "http://ubuntu:8080/v1",
-        "available_models": [
-          {
-            "name": "Qwen/Qwen2.5-Coder-7B-Instruct-GGUF:Q4_K_M",
-            "display_name": "Qwen2.5-Coder-7B (NUC)",
-            "max_tokens": 131072
-          }
-        ]
-      }
-    }
-  }
 }

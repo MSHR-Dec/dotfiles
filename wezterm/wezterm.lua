@@ -50,19 +50,22 @@ config.scrollback_lines = 1000000
 config.window_close_confirmation = "NeverPrompt"
 config.audible_bell = "Disabled"
 
+local SHELL = wezterm.target_triple:find("linux") and "/home/linuxbrew/.linuxbrew/bin/brush"
+	or "/opt/homebrew/bin/brush"
+
+-- 新しいタブ・分割・ウィンドウを brush のログインシェルで起動する
+config.default_prog = { SHELL, "--login" }
+
 local act = wezterm.action
 
 -- overlay pane (leader+o などで spawn したペイン) の pane_id -> タブバーの印。
 -- 値がそのままタブタイトルに連結される
 local overlay_panes = {}
 
-local OVERLAY_SHELL = wezterm.target_triple:find("linux") and "/home/linuxbrew/.linuxbrew/bin/brush"
-	or "/opt/homebrew/bin/brush"
-
 local function toggle_overlay_pane(cmd, marker)
-	local args = { OVERLAY_SHELL, "--login" }
+	local args = { SHELL, "--login" }
 	if cmd then
-		args = { OVERLAY_SHELL, "--login", "-c", cmd .. "; exec " .. OVERLAY_SHELL .. " --login" }
+		args = { SHELL, "--login", "-c", cmd .. "; exec " .. SHELL .. " --login" }
 	end
 
 	return wezterm.action_callback(function(window, pane)

@@ -18,6 +18,7 @@
       "cmd-ctrl-l": "editor::AcceptEditPrediction",
       "tab": "editor::Tab",
       "cmd-shift-g": "editor::ToggleSelectedDiffHunks",
+      // デフォルトの editor::DeleteLine を上書き
       // "cmd-shift-p": "pane::ActivatePreviousItem",
       // "cmd-shift-n": "pane::ActivateNextItem"
     }
@@ -53,22 +54,35 @@
   },
   {
     "bindings": {
-      "ctrl-q": ["workspace::SendKeystrokes", "ctrl-q"],
       "ctrl-left": "workspace::ActivatePaneLeft",
       "ctrl-right": "workspace::ActivatePaneRight",
       "ctrl-up": "workspace::ActivatePaneUp",
       "ctrl-down": "workspace::ActivatePaneDown",
-      "cmd-k": "git_panel::ToggleFocus",
+      // "cmd-k": "git_panel::ToggleFocus",
+      "cmd-k": [
+        "task::Spawn",
+        {
+          "task_name": "lzg",
+          "reveal_target": "center"
+        }
+      ],
       "cmd-shift-k": "project_panel::ToggleFocus",
       "ctrl-t": "terminal_panel::ToggleFocus",
       "cmd-shift-n": "multi_workspace::NextThread",
       "cmd-shift-p": "multi_workspace::PreviousThread",
       "cmd-ctrl-n": "multi_workspace::NextProject",
       "cmd-ctrl-p": "multi_workspace::PreviousProject",
-      "ctrl-q 1": [
+      "cmd-ctrl-m": [
         "task::Spawn",
         {
-          "task_name": "lzd",
+          "task_name": "docs",
+          "reveal_target": "center"
+        }
+      ],
+      "cmd-shift-y": [
+        "task::Spawn",
+        {
+          "task_name": "yazi",
           "reveal_target": "center"
         }
       ]
