@@ -23,7 +23,7 @@ require('lazy').setup({
   { 'nvim-treesitter/nvim-treesitter', branch = 'main', build = ':TSUpdate' },
   'nvim-lualine/lualine.nvim',
   'akinsho/bufferline.nvim',
-  'petertriho/nvim-scrollbar',
+  { 'petertriho/nvim-scrollbar', branch = 'refactor/v2', opts = {} },
   'nvimdev/indentmini.nvim',
   'ryanoasis/vim-devicons',
   'nvim-tree/nvim-web-devicons',

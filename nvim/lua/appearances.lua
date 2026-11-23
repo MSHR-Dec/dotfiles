@@ -106,14 +106,18 @@ require("lualine").setup({
 -- nvim-scrollbar
 local colors = require("dracula").colors()
 require("scrollbar").setup({
-  handle = { color = colors.visual },
+  providers = { gitsigns = true },
+  scrollbar = {
+      visibility = "active",
+      thumb = { text = " " },
+  },
   marks = {
-    Search = { color = colors.yellow },
-    Error  = { color = colors.red },
-    Warn   = { color = colors.orange },
-    Info   = { color = colors.green },
-    Hint   = { color = colors.cyan },
-    Misc   = { color = colors.purple },
+    Search = { highlight = colors.yellow },
+    Error  = { highlight = colors.red },
+    Warn   = { highlight = colors.orange },
+    Info   = { highlight = colors.green },
+    Hint   = { highlight = colors.cyan },
+    Misc   = { highlight = colors.purple },
   },
 })
 
