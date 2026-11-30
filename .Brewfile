@@ -15,7 +15,6 @@ brew "lazydocker", trusted: true
 brew "lazygit", trusted: true
 brew "markdown-oxide", trusted: true
 brew "mise", trusted: true
-brew "mycli", trusted: true
 brew "tree-sitter", trusted: true
 brew "tree-sitter-cli", trusted: true
 brew "neovim", trusted: true
