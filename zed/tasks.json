@@ -1,14 +1,5 @@
 [
   {
-    // yazi で ~/.documents を開き、選択したファイルを現在のワークスペースで開く
-    "label": "docs",
-    "command": "f=$(mktemp) && yazi ~/.documents --chooser-file=\"$f\" && [ -s \"$f\" ] && tr '\\n' '\\0' < \"$f\" | xargs -0 zed -e; rm -f \"$f\"",
-    "reveal_target": "center",
-    "hide": "on_success",
-    "allow_concurrent_runs": false,
-    "use_new_terminal": false
-  },
-  {
     // yazi でプロジェクトルートを開き、選択したファイルを現在のワークスペースで開く
     "label": "yazi",
     "command": "f=$(mktemp) && yazi --chooser-file=\"$f\" && [ -s \"$f\" ] && tr '\\n' '\\0' < \"$f\" | xargs -0 zed -e; rm -f \"$f\"",

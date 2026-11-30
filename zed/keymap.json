@@ -18,9 +18,6 @@
       "cmd-ctrl-l": "editor::AcceptEditPrediction",
       "tab": "editor::Tab",
       "cmd-shift-g": "editor::ToggleSelectedDiffHunks",
-      // デフォルトの editor::DeleteLine を上書き
-      // "cmd-shift-p": "pane::ActivatePreviousItem",
-      // "cmd-shift-n": "pane::ActivateNextItem"
     }
   },
   {
@@ -47,6 +44,77 @@
     }
   },
   {
+    "context": "ProjectPanel && not_editing",
+    "bindings": {
+      "a": "project_panel::NewFile",
+      "shift-a": "project_panel::NewDirectory",
+      "y": "project_panel::Copy",
+      "shift-x": "project_panel::Cut",
+      "shift-p": "project_panel::Paste",
+      "s": "project_panel::NewSearchInDirectory"
+    }
+  },
+  {
+    "context": "VimControl && !menu",
+    "bindings": {
+      // lsp
+      "g r": "editor::FindAllReferences",
+      "g i": "editor::GoToImplementation",
+      // fzf-lua
+      "space f f": "file_finder::Toggle",
+      "space f g": "pane::DeploySearch",
+      "space f b": "tab_switcher::Toggle",
+      "space f o": "outline::Toggle"
+    }
+  },
+  {
+    // ファイル未オープン時でも Space リーダーを使えるようにする
+    "context": "EmptyPane || SharedScreen",
+    "bindings": {
+      "space f f": "file_finder::Toggle",
+      "space f g": "pane::DeploySearch",
+      "space f b": "tab_switcher::Toggle",
+      "space f o": "outline::Toggle"
+    }
+  },
+  {
+    "context": "vim_mode == insert && !(showing_code_actions || showing_completions)",
+    "bindings": {
+      "ctrl-p": "editor::MoveUp",
+      "ctrl-n": "editor::MoveDown"
+    }
+  },
+  {
+    "context": "vim_mode == insert",
+    "bindings": {
+      "ctrl-b": "editor::MoveLeft",
+      "ctrl-f": "editor::MoveRight",
+      "ctrl-a": ["editor::MoveToBeginningOfLine", { "stop_at_soft_wraps": false, "stop_at_indent": false }],
+      "ctrl-e": ["editor::MoveToEndOfLine", { "stop_at_soft_wraps": false }],
+      "ctrl-h": "editor::Backspace",
+      "ctrl-d": "editor::Delete"
+    }
+  },
+  {
+    // ctrl-q+hjkl に一本化するため、Zed vim 既定のペイン移動 (ctrl-w+hjkl) を無効化
+    // (split/close/resize/swap などの他の ctrl-w 系チェインはそのまま残す)
+    "context": "VimControl && !menu || !Editor && !Terminal",
+    "bindings": {
+      "ctrl-w h": null,
+      "ctrl-w l": null,
+      "ctrl-w k": null,
+      "ctrl-w j": null,
+      "ctrl-w left": null,
+      "ctrl-w right": null,
+      "ctrl-w up": null,
+      "ctrl-w down": null,
+      "ctrl-w ctrl-h": null,
+      "ctrl-w ctrl-l": null,
+      "ctrl-w ctrl-k": null,
+      "ctrl-w ctrl-j": null
+    }
+  },
+  {
     "context": "Terminal",
     "bindings": {
       "cmd-t": "workspace::NewTerminal"
@@ -54,12 +122,16 @@
   },
   {
     "bindings": {
-      "ctrl-left": "workspace::ActivatePaneLeft",
-      "ctrl-right": "workspace::ActivatePaneRight",
-      "ctrl-up": "workspace::ActivatePaneUp",
-      "ctrl-down": "workspace::ActivatePaneDown",
-      // "cmd-k": "git_panel::ToggleFocus",
-      "cmd-k": [
+      "ctrl-q h": "workspace::ActivatePaneLeft",
+      "ctrl-q l": "workspace::ActivatePaneRight",
+      "ctrl-q k": "workspace::ActivatePaneUp",
+      "ctrl-q j": "workspace::ActivatePaneDown",
+      "ctrl-q ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-q ctrl-l": "workspace::ActivatePaneRight",
+      "ctrl-q ctrl-k": "workspace::ActivatePaneUp",
+      "ctrl-q ctrl-j": "workspace::ActivatePaneDown",
+      "cmd-k": "git_panel::ToggleFocus",
+      "cmd-shift-g": [
         "task::Spawn",
         {
           "task_name": "lzg",
@@ -72,13 +144,6 @@
       "cmd-shift-p": "multi_workspace::PreviousThread",
       "cmd-ctrl-n": "multi_workspace::NextProject",
       "cmd-ctrl-p": "multi_workspace::PreviousProject",
-      "cmd-ctrl-m": [
-        "task::Spawn",
-        {
-          "task_name": "docs",
-          "reveal_target": "center"
-        }
-      ],
       "cmd-shift-y": [
         "task::Spawn",
         {

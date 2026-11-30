@@ -7,6 +7,7 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "vim_mode": true,
   "disable_ai": false,
   "project_panel": {
     "dock": "right"
@@ -43,24 +44,6 @@
     "option_as_meta": true,
     "copy_on_select": true,
     "font_family": "HackGen35",
-  },
-  "agent": {
-        "default_profile": "ask",
-    "default_model": {
-      "provider": "nuc-llama",
-      "model": "Qwen/Qwen2.5-Coder-7B-Instruct-GGUF:Q4_K_M",
-    },
-    // Terminal Thread で Claude Code が BEL を出したときのポップアップを
-    // 全ディスプレイに表示する。該当ターミナルが表示中のときは抑制される。
-    // BEL を出させるには ~/.claude/settings.json の
-    // "preferredNotifChannel": "terminal_bell" が必要
-    "notify_when_agent_waiting": "all_screens",
-    // 音は Claude Code の Notification / Stop hook (osascript + Glass) が
-    // 既に鳴らしているので、二重に鳴らさない
-    "play_sound_when_agent_done": "never",
-    // 生成中の経過時間と所要時間の表示。ACP スレッド (claude-acp) 用で、
-    // Terminal Thread には効かない
-    "show_turn_stats": true,
   },
   "git_panel": {
     "tree_view": true,
@@ -163,7 +146,7 @@
       "remove_trailing_whitespace_on_save": false,
     },
     "Ruby": {
-      "language_servers": ["ruby-lsp", "!rubocop", "!solargraph", "..."],
+      "language_servers": ["ruby-lsp", "rubocop"],
       "format_on_save": "on",
     },
   },
