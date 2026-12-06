@@ -17,7 +17,7 @@ function M.notify(window, title, body, timeout_ms)
 	end
 end
 
-local STATUS_ICON = { running = "🤖", waiting = "💬", idle = "💤" }
+local STATUS_ICON = { running = "💚", waiting = "💛", idle = "🩶" }
 local STATUS_NERD_ICON =
 	{ running = "md_robot", waiting = "md_robot_confused_outline", idle = "md_robot_off_outline" }
 

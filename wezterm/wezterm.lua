@@ -81,7 +81,7 @@ local function toggle_overlay_pane(cmd, marker)
 			direction = "Bottom",
 			args = args,
 		})
-		overlay_panes[new_pane:pane_id()] = marker or "💩 "
+		overlay_panes[new_pane:pane_id()] = marker or "📌 "
 		window:perform_action(act.TogglePaneZoomState, new_pane)
 	end)
 end
