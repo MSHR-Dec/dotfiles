@@ -37,7 +37,7 @@ vim.g.floaterm_opener = "edit"
 -- ('0.12.5' <= '0.4.4' が真) 旧 nvim 向けの分岐に入り、ジョブ単位ではなく
 -- nvim プロセス全体に setenv してしまう。toggleterm 内の git まで巻き込まれる
 vim.g.floaterm_giteditor = false
-vim.keymap.set("n", "<C-b>", function()
+vim.keymap.set("n", "<Leader>yazi", function()
   vim.cmd(("FloatermNew --width=0.9 --height=0.9 --title=yazi yazi %s"):format(vim.fn.fnameescape(vim.fn.getcwd())))
 end, { desc = "yazi" })
 

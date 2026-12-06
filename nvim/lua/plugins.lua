@@ -28,6 +28,14 @@ require('lazy').setup({
   'ryanoasis/vim-devicons',
   'nvim-tree/nvim-web-devicons',
   'nvimdev/dashboard-nvim',
+  {
+    "nvim-neo-tree/neo-tree.nvim",
+    branch = "v3.x",
+    dependencies = {
+      "nvim-lua/plenary.nvim",
+      "MunifTanjim/nui.nvim",
+    },
+  },
 
   -- git
   'lewis6991/gitsigns.nvim',
